@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152b">
+<meta name="description" content="Guarde ideias, registre seus objetivos e acompanhe cada conquista: lista de desejos, realizações, anotações, contagem de dias e calendário.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Desejos e Realizações</title>
+<link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+<header>
+  <h1>✦ Desejos e Realizações</h1>
+  <p>Guarde ideias, registre seus objetivos e acompanhe cada conquista.</p>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><strong id="wishCount">0</strong>Desejos</div>
+    <div class="stat"><strong id="doneCount">0</strong>Realizações</div>
+    <div class="stat"><strong id="noteCount">0</strong>Anotações</div>
+    <div class="stat"><strong id="counterCount">0</strong>Contagens ativas</div>
+  </div>
+  <div id="saveStatus" class="small" role="status" style="margin:-8px 0 12px;color:var(--accent2)">● Salvamento local ativo</div>
+  <div class="toolbar">
+    <button class="primary" id="exportBtn">↓ Exportar backup</button>
+    <label class="filebtn" for="importFile">↑ Importar backup</label><input id="importFile" type="file" accept=".json,application/json" class="hidden">
+    <button id="clearBtn">Limpar dados</button>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="wishes">♡ Lista de desejos</button>
+    <button class="tab" data-tab="achievements">✦ Realizações</button>
+    <button class="tab" data-tab="notes">▤ Anotações</button>
+    <button class="tab" data-tab="counter">◷ Contagem de dias</button>
+    <button class="tab" data-tab="calendar">▦ Calendário</button>
+  </nav>
+
+  <section id="wishes" class="view">
+    <div class="panel">
+      <h2 id="wishFormTitle">Adicionar um desejo</h2>
+      <form id="wishForm">
+        <div class="formgrid">
+          <div class="full"><label for="wishTitle">O que você deseja?</label><input id="wishTitle" required maxlength="100" placeholder="Ex.: Comprar um notebook novo"></div>
+          <div><label for="wishCategory">Categoria</label><select id="wishCategory"><option>Sonho pessoal</option><option>Estudos</option><option>Tecnologia</option><option>Viagem</option><option>Casa</option><option>Trabalho</option><option>Outro</option></select></div>
+          <div><label for="wishDate">Prazo desejado (opcional)</label><input id="wishDate" type="date"></div>
+          <div class="full"><label for="wishDesc">O que pretende fazer para conseguir?</label><textarea id="wishDesc" placeholder="Descreva sua ideia, plano ou motivo..."></textarea></div>
+          <div class="full"><label for="wishImage">Imagem do que você deseja (opcional)</label><input id="wishImage" type="file" accept="image/*"><img id="wishPreview" class="preview" alt="Prévia da imagem"></div>
+          <div class="full"><button class="primary" type="submit" id="wishSubmit">Adicionar à lista</button><button type="button" id="wishCancel" class="hidden">Cancelar edição</button></div>
+        </div>
+      </form>
+    </div>
+    <div id="wishList" class="items"></div>
+  </section>
+
+  <section id="achievements" class="view hidden">
+    <div class="panel">
+      <h2 id="achievementFormTitle">Registrar uma realização</h2>
+      <form id="achievementForm"><div class="formgrid">
+        <div class="full"><label for="achievementTitle">O que você realizou?</label><input id="achievementTitle" required maxlength="100" placeholder="Ex.: Concluí um curso"></div>
+        <div><label for="achievementDate">Data da realização</label><input id="achievementDate" type="date"></div>
+        <div><label for="achievementImage">Imagem (opcional)</label><input id="achievementImage" type="file" accept="image/*"></div>
+        <div class="full"><label for="achievementDesc">Conte como foi</label><textarea id="achievementDesc" placeholder="Registre os detalhes desta conquista..."></textarea><img id="achievementPreview" class="preview" alt="Prévia da imagem"></div>
+        <div class="full"><button class="primary" type="submit" id="achievementSubmit">Salvar realização</button><button type="button" id="achievementCancel" class="hidden">Cancelar edição</button></div>
+      </div></form>
+    </div>
+    <div id="achievementList" class="items"></div>
+  </section>
+
+  <section id="notes" class="view hidden">
+    <div class="panel">
+      <h2 id="noteFormTitle">Nova anotação</h2>
+      <form id="noteForm"><div class="formgrid">
+        <div class="full"><label for="noteTitle">Título</label><input id="noteTitle" required maxlength="100" placeholder="Título da anotação"></div>
+        <div class="full"><label for="noteText">Sua anotação</label><textarea id="noteText" required placeholder="Escreva aqui suas ideias, lembretes e pensamentos..."></textarea></div>
+        <div class="full"><button class="primary" type="submit" id="noteSubmit">Salvar anotação</button><button type="button" id="noteCancel" class="hidden">Cancelar edição</button></div>
+      </div></form>
+    </div>
+    <div id="noteList" class="items"></div>
+  </section>
+  <section id="counter" class="view hidden">
+    <div class="panel">
+      <h2 id="counterFormTitle">Iniciar uma contagem</h2>
+      <p class="small">Informe o que está acompanhando e a data de início. A contagem de dias corridos começa automaticamente e para quando você marcar como concluído.</p>
+      <form id="counterForm"><div class="formgrid">
+        <div class="full"><label for="counterTitle">O que você está aguardando ou buscando?</label><input id="counterTitle" required maxlength="100" placeholder="Ex.: Começar um novo projeto"></div>
+        <div><label for="counterStart">Data de início</label><input id="counterStart" type="date" required></div>
+        <div><label for="counterImage">Imagem (opcional)</label><input id="counterImage" type="file" accept="image/*"></div>
+        <div class="full"><label for="counterDesc">Anotação (opcional)</label><textarea id="counterDesc" placeholder="Detalhes, objetivo ou observações..."></textarea></div>
+        <div class="full"><button class="primary" type="submit" id="counterSubmit">Começar a contar</button><button type="button" id="counterCancel" class="hidden">Cancelar edição</button></div>
+      </div></form>
+    </div>
+    <div id="counterList" class="items"></div>
+  </section>
+
+  <section id="calendar" class="view hidden">
+    <div class="panel">
+      <div class="row" style="align-items:center;justify-content:space-between;gap:10px">
+        <button id="prevMonth" aria-label="Mês anterior">‹ Anterior</button>
+        <h2 id="calendarTitle" style="margin:0;text-align:center"></h2>
+        <button id="nextMonth" aria-label="Próximo mês">Próximo ›</button>
+      </div>
+      <div class="small" style="margin:12px 0">Datas de início, prazos e realizações aparecem marcadas no calendário.</div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+      <div id="calendarDetails" class="note" style="margin-top:14px">Selecione um dia para ver os registros.</div>
+    </div>
+  </section>
+  <footer>Seus dados ficam salvos neste navegador. Exporte um backup para guardar ou transferir seus registros.</footer>
+</main>
+<script src="./app.js?v=1" defer></script>
+</body></html>
