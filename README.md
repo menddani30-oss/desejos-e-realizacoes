@@ -1,4 +1,4 @@
-# Desejos e Realizações — GitHub Pages
+# Desejos e Realizações — GitHub Pages (v2.3)
 
 Aplicativo pessoal para organizar lista de desejos, realizações, anotações, contagem de dias e calendário.
 
@@ -14,4 +14,4 @@ Os registros usam o armazenamento local do navegador e a chave `desejos-realizac
 
 ## Atualizações
 
-Ao alterar `styles.css` ou `app.js`, incremente o parâmetro `v=1` nas referências desses arquivos em `index.html` para evitar que o navegador reutilize uma cópia antiga.
+Ao alterar `styles.css` ou `app.js`, incremente o parâmetro `v=2.3` nas referências desses arquivos em `index.html` para evitar que o navegador reutilize uma cópia antiga.
