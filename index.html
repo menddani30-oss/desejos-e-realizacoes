@@ -10,104 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Desejos e Realizações">
 <meta name="description" content="Organize desejos, realizações, anotações, calendário e contagem de dias.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>Desejos e Realizações</title>
-<style>
-:root{
---bg:#f3f2e9;
---panel:#fffdf7;
---panel2:#e8eee7;
---text:#26372f;
---muted:#718078;
---accent:#34745e;
---accent2:#d39a36;
---line:#d7e0d7;
---danger:#c65d58
-}
-*{box-sizing:border-box}
-html{min-height:100%;-webkit-text-size-adjust:100%;}body{min-height:100vh;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom);overscroll-behavior-y:contain;margin:0;background:radial-gradient(circle at 82% 0%,#e1eadf 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:28px 18px 20px;max-width:1100px;margin:auto}
-h1{font-size:clamp(25px,5vw,38px);margin:0;letter-spacing:-1px;color:#244b3f}
-header p{color:var(--muted);margin:6px 0 0}
-main{max-width:1100px;margin:auto;padding:0 18px 50px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 20px}
-button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:650;cursor:pointer}
-button.primary{background:linear-gradient(120deg,#34745e,#285b4a);color:#fff;border:0}
-button:hover,.filebtn:hover{filter:brightness(.97)}
-.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:12px}
-.tab{white-space:nowrap}
-.tab.active{background:var(--accent);color:#fff;border-color:transparent}
-.panel{background:linear-gradient(145deg,#fffdf8,#f9fbf5);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 10px 28px rgba(43,65,50,.07)}
-h2{font-size:19px;margin:0 0 14px;color:#2d5545}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.full{grid-column:1/-1}
-label{display:block;color:var(--muted);font-size:13px;margin-bottom:5px}
-input,textarea,select{width:100%;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;font:inherit;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(52,116,94,.10)}
-textarea{min-height:90px;resize:vertical}
-.preview{width:100%;max-height:190px;object-fit:cover;border-radius:12px;display:none;margin-top:8px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.item{overflow:hidden;padding:0}
-.item img{width:100%;height:155px;object-fit:cover;background:#e8eee7;display:block}
-.itembody{padding:14px}
-.item-summary{display:flex;align-items:center;gap:12px}
-.item-summary img{width:76px;height:76px;flex:0 0 76px;border-radius:12px;object-fit:cover}
-.item-summary-text{min-width:0;flex:1}
-.item-summary-text h3{overflow-wrap:anywhere}
-.item-details{margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#f4f7f0}
-.item-details[hidden]{display:none}
-.item-details img{height:auto;max-height:300px;object-fit:contain;border-radius:10px;margin-bottom:10px}
-.expand-btn{width:100%;margin-top:12px;text-align:center}
-.item-details p{margin:8px 0}
-.item h3{margin:0 0 5px;font-size:17px;color:#2d5545}
-.item p{color:#52635a;white-space:pre-wrap;margin:8px 0}
-.meta{font-size:12px;color:var(--muted);margin-bottom:8px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.actions button{font-size:12px;padding:7px 9px}
-.empty{color:var(--muted);text-align:center;padding:35px 10px;border:1px dashed #c6d3c7;border-radius:14px;grid-column:1/-1}
-.note{border-left:3px solid var(--accent2);padding:10px 12px;background:#f4f7f0;border-radius:0 10px 10px 0;white-space:pre-wrap}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 18px}
-.stat{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--muted);box-shadow:0 4px 12px rgba(43,65,50,.04)}
-.stat strong{color:var(--accent);font-size:20px;display:block}
-.hidden{display:none!important}
-.small{font-size:12px;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:14px}
-.calendar-day{min-height:68px;padding:7px 3px;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-size:13px}
-.calendar-day strong{display:block;font-size:14px}
-.calendar-day small{display:block;color:#a36d16;font-size:10px;margin-top:4px}
-.calendar-day.muted{opacity:.35}
-.calendar-day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.calendar-day.selected{background:#e0eee4;border-color:var(--accent)}
-.calendar-week{font-size:11px;color:var(--muted);text-align:center;padding:5px 0}
-.counter-number{font-size:30px;font-weight:800;color:#b47b1f;line-height:1.2;margin:8px 0}
-button,.filebtn{min-height:44px;touch-action:manipulation}
-input,textarea,select{font-size:16px;min-height:44px}
-img{max-width:100%}
-@media(max-width:600px){
-  header{padding:20px 14px 14px}
-  main{padding:0 12px 30px}
-  .formgrid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .panel{padding:13px;border-radius:15px}
-  .items{grid-template-columns:1fr;gap:10px}
-  .toolbar>*{flex:1 1 auto;text-align:center}
-  .tabs{margin:0 -2px 8px;padding-bottom:10px;scrollbar-width:thin}
-  .tab{padding:10px 12px;min-height:44px}
-  .calendar-grid{gap:3px}
-  .calendar-day{min-height:54px;padding:5px 1px;font-size:12px}
-  .calendar-day small{font-size:9px}
-  .item-summary img{width:68px;height:68px;flex-basis:68px}
-  .item-details{padding:11px}
-  .actions button{flex:1 1 auto;min-height:42px}
-  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat{min-width:0}
-}
-@media(hover:none){button:hover,.filebtn:hover{filter:none}}
-
-
-</style>
+<link rel="stylesheet" href="./styles.css?v=2.5">
 </head>
 <body>
 <header>
@@ -122,6 +28,11 @@ img{max-width:100%}
     <div class="stat"><strong id="counterCount">0</strong>Contagens ativas</div>
   </div>
   <div id="saveStatus" class="small" role="status" style="margin:-8px 0 12px;color:var(--accent2)">● Salvamento local ativo</div>
+  <button class="primary" id="installBtn" type="button">↓ Instalar aplicativo</button>
+  <details class="install-help" id="installHelp">
+    <summary>Não aparece “Instalar app”? Veja como instalar no Android</summary>
+    <p>Abra o endereço publicado em HTTPS no Chrome. Toque em <strong>⋮</strong> e escolha <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>. Se o app já estiver instalado, procure-o na tela inicial ou na lista de aplicativos.</p>
+  </details>
   <div class="toolbar">
     <button class="primary" id="exportBtn">↓ Exportar backup</button>
     <label class="filebtn" for="importFile">↑ Importar backup</label><input id="importFile" type="file" accept=".json,application/json" class="hidden">
@@ -206,89 +117,16 @@ img{max-width:100%}
   </section>
   <footer>Seus dados ficam salvos neste navegador. Exporte um backup para guardar ou transferir seus registros.</footer>
 </main>
-<script>
-const KEY='desejos-realizacoes-v1';
-let data={wishes:[],achievements:[],notes:[],counters:[]};
-let editing={wishes:null,achievements:null,notes:null,counters:null};
-let calendarMonth=new Date();
-let counterImage='';
-let pendingImages={wishes:'',achievements:''};
-const $=id=>document.getElementById(id);
-const newId=()=>window.crypto?.randomUUID?crypto.randomUUID():`id-${Date.now()}-${Math.random().toString(16).slice(2)}`;
-const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
-let selectedCalendarDate=today();
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.wishes)&&Array.isArray(saved.achievements)&&Array.isArray(saved.notes))data={...data,...saved,counters:Array.isArray(saved.counters)?saved.counters:[]};$('saveStatus').textContent='● Dados carregados deste navegador';}catch(e){console.error('Falha ao carregar dados:',e);$('saveStatus').textContent='⚠ O navegador bloqueou o armazenamento. Use Exportar backup para guardar seus dados.';}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data));const check=JSON.parse(localStorage.getItem(KEY)||'null');if(!check)throw new Error('A gravação não foi confirmada.');$('saveStatus').textContent='● Salvo neste navegador';render();}catch(e){console.error('Falha ao salvar:',e);$('saveStatus').textContent='⚠ Não foi possível salvar neste navegador. Exporte um backup.';alert('O navegador não permitiu salvar os dados. Isso pode acontecer ao abrir o HTML diretamente como arquivo. Abra o aplicativo por um endereço HTTPS ou use Exportar backup para não perder seus registros.');}}
-function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function dateLabel(s){if(!s)return 'Data não informada';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;}
-function imageHTML(src){return src?`<img src="${src}" alt="Imagem anexada">`:'';}
-function daysSince(start,end=today()){const a=new Date(start+'T00:00:00');const b=new Date(end+'T00:00:00');return Math.max(0,Math.floor((b-a)/86400000));}
-function card(item,type){const isNote=type==='notes';const meta=type==='wishes'?escapeHTML(item.category)+' · Prazo: '+dateLabel(item.date):dateLabel(item.date||item.created);const content=item.desc||item.text||'';const detailImage=!isNote&&item.image?imageHTML(item.image):'';return `<article class="panel item"><div class="itembody"><div class="item-summary">${!isNote&&item.image?`<img src="${item.image}" alt="Miniatura de ${escapeHTML(item.title)}">`:''}<div class="item-summary-text"><div class="meta">${meta}</div><h3>${escapeHTML(item.title)}</h3><div class="small">${content?escapeHTML(content.slice(0,90))+(content.length>90?'…':''):'Abra para visualizar os detalhes.'}</div></div></div><button class="expand-btn" data-expand="${type}:${item.id}" aria-expanded="false">＋ Abrir detalhes</button><div class="item-details" id="detail-${type}-${item.id}" hidden>${detailImage}<div class="meta">${meta}</div><p>${escapeHTML(content||'Nenhuma descrição adicionada.')}</p><div class="actions"><button data-edit="${type}:${item.id}">Editar</button><button data-delete="${type}:${item.id}">Excluir</button>${type==='wishes'?`<button class="primary" data-complete="${item.id}">Marcar realizada</button>`:''}</div></div></div></article>`;}
-function counterCard(x){const days=daysSince(x.start,x.completedDate||today());return `<article class="panel item"><div class="itembody"><div class="item-summary">${x.image?`<img src="${x.image}" alt="Miniatura de ${escapeHTML(x.title)}">`:''}<div class="item-summary-text"><div class="meta">Início: ${dateLabel(x.start)}${x.completedDate?' · Concluído em: '+dateLabel(x.completedDate):''}</div><h3>${escapeHTML(x.title)}</h3><div class="counter-number">${days} ${days===1?'dia':'dias'}</div></div></div><button class="expand-btn" data-expand="counters:${x.id}" aria-expanded="false">＋ Abrir detalhes</button><div class="item-details" id="detail-counters-${x.id}" hidden>${x.image?`<img src="${x.image}" alt="Imagem de ${escapeHTML(x.title)}">`:''}<div class="meta">${x.completedDate?'Contagem encerrada em '+dateLabel(x.completedDate):'Contando dias corridos desde '+dateLabel(x.start)}</div><p>${escapeHTML(x.desc||'Nenhuma anotação adicionada.')}</p><div class="actions"><button data-edit="counters:${x.id}">Editar</button>${!x.completedDate?`<button class="primary" data-counter-complete="${x.id}">Marcar como concluído</button>`:`<button data-counter-reopen="${x.id}">Reabrir contagem</button>`}<button data-delete="counters:${x.id}">Excluir</button></div></div></div></article>`;}
-function render(){ $('wishCount').textContent=data.wishes.length;$('doneCount').textContent=data.achievements.length;$('noteCount').textContent=data.notes.length;$('counterCount').textContent=data.counters.filter(x=>!x.completedDate).length;
-[['wishes','wishList','Nenhum desejo cadastrado ainda.'],['achievements','achievementList','Suas realizações aparecerão aqui.'],['notes','noteList','Nenhuma anotação por enquanto.']].forEach(([k,id,msg])=>$(id).innerHTML=data[k].length?data[k].slice().reverse().map(x=>card(x,k)).join(''):`<div class="empty">${msg}</div>`);
-$('counterList').innerHTML=data.counters.length?data.counters.slice().reverse().map(counterCard).join(''):'<div class="empty">Nenhuma contagem iniciada. Adicione uma data para começar.</div>';renderCalendar();}
-function readImage(file){return new Promise((resolve,reject)=>{if(!file)return resolve('');if(!file.type.startsWith('image/'))return reject(new Error('Selecione um arquivo de imagem.'));if(file.size>3*1024*1024)return reject(new Error('A imagem deve ter até 3 MB.'));const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
-function imageInput(input,preview,key){$(input).addEventListener('change',async e=>{try{pendingImages[key]=await readImage(e.target.files[0]);$(preview).src=pendingImages[key];$(preview).style.display=pendingImages[key]?'block':'none';}catch(err){alert(err.message);e.target.value='';}});}
-imageInput('wishImage','wishPreview','wishes');imageInput('achievementImage','achievementPreview','achievements');
-$('counterImage').addEventListener('change',async e=>{try{counterImage=await readImage(e.target.files[0]);}catch(err){alert(err.message);e.target.value='';}});
-function resetForm(type){editing[type]=null;pendingImages[type]='';if(type==='wishes'){$('wishForm').reset();$('wishPreview').style.display='none';$('wishFormTitle').textContent='Adicionar um desejo';$('wishSubmit').textContent='Adicionar à lista';$('wishCancel').classList.add('hidden');}if(type==='achievements'){$('achievementForm').reset();$('achievementPreview').style.display='none';$('achievementFormTitle').textContent='Registrar uma realização';$('achievementSubmit').textContent='Salvar realização';$('achievementCancel').classList.add('hidden');}if(type==='notes'){$('noteForm').reset();$('noteFormTitle').textContent='Nova anotação';$('noteSubmit').textContent='Salvar anotação';$('noteCancel').classList.add('hidden');}}
-function resetCounterForm(){$('counterForm').reset();editing.counters=null;counterImage='';$('counterFormTitle').textContent='Iniciar uma contagem';$('counterSubmit').textContent='Começar a contar';$('counterCancel').classList.add('hidden');}
-$('counterStart').value=today();
-$('counterCancel').onclick=resetCounterForm;
-$('counterForm').addEventListener('submit',e=>{e.preventDefault();const id=editing.counters,old=data.counters.find(x=>x.id===id);const obj={id:id||newId(),title:$('counterTitle').value.trim(),start:$('counterStart').value,desc:$('counterDesc').value.trim(),image:counterImage||old?.image||'',created:old?.created||today(),completedDate:old?.completedDate||''};if(id)data.counters=data.counters.map(x=>x.id===id?obj:x);else data.counters.push(obj);resetCounterForm();save();});
-$('wishForm').addEventListener('submit',async e=>{e.preventDefault();try{const id=editing.wishes;const old=data.wishes.find(x=>x.id===id);const image=pendingImages.wishes||old?.image||'';const obj={id:id||newId(),title:$('wishTitle').value.trim(),category:$('wishCategory').value,date:$('wishDate').value,desc:$('wishDesc').value.trim(),image,created:old?.created||today()};if(id)data.wishes=data.wishes.map(x=>x.id===id?obj:x);else data.wishes.push(obj);resetForm('wishes');save();}catch(err){alert(err.message);}});
-$('achievementForm').addEventListener('submit',e=>{e.preventDefault();const id=editing.achievements,old=data.achievements.find(x=>x.id===id);const obj={id:id||newId(),title:$('achievementTitle').value.trim(),date:$('achievementDate').value||today(),desc:$('achievementDesc').value.trim(),image:pendingImages.achievements||old?.image||'',created:old?.created||today()};if(id)data.achievements=data.achievements.map(x=>x.id===id?obj:x);else data.achievements.push(obj);resetForm('achievements');save();});
-$('noteForm').addEventListener('submit',e=>{e.preventDefault();const id=editing.notes,old=data.notes.find(x=>x.id===id);const obj={id:id||newId(),title:$('noteTitle').value.trim(),text:$('noteText').value.trim(),created:old?.created||today()};if(id)data.notes=data.notes.map(x=>x.id===id?obj:x);else data.notes.push(obj);resetForm('notes');save();});
-$('wishCancel').onclick=()=>resetForm('wishes');$('achievementCancel').onclick=()=>resetForm('achievements');$('noteCancel').onclick=()=>resetForm('notes');
-function edit(type,id){const x=data[type].find(v=>v.id===id);if(!x)return;editing[type]=id;if(type==='wishes'){$('wishTitle').value=x.title;$('wishCategory').value=x.category;$('wishDate').value=x.date;$('wishDesc').value=x.desc;$('wishPreview').src=x.image||'';$('wishPreview').style.display=x.image?'block':'none';$('wishFormTitle').textContent='Editar desejo';$('wishSubmit').textContent='Salvar alterações';$('wishCancel').classList.remove('hidden');}if(type==='achievements'){$('achievementTitle').value=x.title;$('achievementDate').value=x.date;$('achievementDesc').value=x.desc;$('achievementPreview').src=x.image||'';$('achievementPreview').style.display=x.image?'block':'none';$('achievementFormTitle').textContent='Editar realização';$('achievementSubmit').textContent='Salvar alterações';$('achievementCancel').classList.remove('hidden');}if(type==='notes'){$('noteTitle').value=x.title;$('noteText').value=x.text;$('noteFormTitle').textContent='Editar anotação';$('noteSubmit').textContent='Salvar alterações';$('noteCancel').classList.remove('hidden');}if(type==='counters'){$('counterTitle').value=x.title;$('counterStart').value=x.start;$('counterDesc').value=x.desc||'';counterImage=x.image||'';$('counterFormTitle').textContent='Editar contagem';$('counterSubmit').textContent='Salvar alterações';$('counterCancel').classList.remove('hidden');}
-document.querySelector(`[data-tab="${type==='counters'?'counter':type}"]`).click();window.scrollTo({top:0,behavior:'smooth'});}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.expand){const [type,id]=b.dataset.expand.split(':');const box=$(`detail-${type}-${id}`);const opening=box.hidden;box.hidden=!opening;b.setAttribute('aria-expanded',String(opening));b.textContent=opening?'− Fechar detalhes':'＋ Abrir detalhes';return;}if(b.dataset.edit){const [t,id]=b.dataset.edit.split(':');edit(t,id);}if(b.dataset.delete){const [t,id]=b.dataset.delete.split(':');if(confirm('Deseja excluir este registro?')){data[t]=data[t].filter(x=>x.id!==id);save();}}if(b.dataset.complete){const x=data.wishes.find(v=>v.id===b.dataset.complete);if(x&&confirm('Mover este desejo para Realizações?')){data.wishes=data.wishes.filter(v=>v.id!==x.id);data.achievements.push({...x,date:today(),desc:(x.desc?x.desc+'\\n\\n':'')+'Conquista realizada!'});save();}}if(b.dataset.counterComplete){const x=data.counters.find(v=>v.id===b.dataset.counterComplete);if(x&&confirm('Encerrar esta contagem hoje?')){x.completedDate=today();save();}}if(b.dataset.counterReopen){const x=data.counters.find(v=>v.id===b.dataset.counterReopen);if(x&&confirm('Reabrir esta contagem?')){x.completedDate='';save();}}});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));});
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({...data,backupVersion:1,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='desejos-e-realizacoes-backup.json';a.click();URL.revokeObjectURL(a.href);};
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!['wishes','achievements','notes'].every(k=>Array.isArray(incoming[k])))throw new Error('Arquivo de backup inválido.');if(confirm('Importar este backup? Os dados atuais serão substituídos.')){data={wishes:incoming.wishes,achievements:incoming.achievements,notes:incoming.notes,counters:Array.isArray(incoming.counters)?incoming.counters:[]};save();} }catch(err){alert(err.message||'Não foi possível importar o arquivo.');}e.target.value='';};
-$('clearBtn').onclick=()=>{if(confirm('Isso apagará todos os desejos, realizações e anotações deste navegador. Deseja continuar?')){data={wishes:[],achievements:[],notes:[],counters:[]};save();}};
 
-function renderCalendar(){
- const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();
- $('calendarTitle').textContent=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(calendarMonth);
- const first=new Date(y,m,1),startOffset=(first.getDay()+6)%7,daysInMonth=new Date(y,m+1,0).getDate();
- const week=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
- let out=week.map(d=>`<div class="calendar-week">${d}</div>`).join('');
- const total=Math.ceil((startOffset+daysInMonth)/7)*7;
- for(let i=0;i<total;i++){
-  const day=i-startOffset+1,valid=day>0&&day<=daysInMonth;
-  const key=valid?`${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`:'';
-  const count=valid?calendarEntries(key).length:0;
-  const cls=[!valid?'muted':'',key===today()?'today':'',key===selectedCalendarDate?'selected':''].join(' ');
-  out+=`<button class="calendar-day ${cls}" ${valid?`data-calendar-date="${key}"`: 'disabled'}><strong>${valid?day:''}</strong>${count?`<small>${count} registro(s)</small>`:''}</button>`;
- }
- $('calendarGrid').innerHTML=out;showCalendarDetails(selectedCalendarDate);
-}
-function calendarEntries(date){
- const entries=[];
- data.wishes.forEach(x=>{if(x.date===date)entries.push('Desejo: '+x.title);});
- data.achievements.forEach(x=>{if(x.date===date)entries.push('Realização: '+x.title);});
- data.counters.forEach(x=>{if(x.start===date)entries.push('Início da contagem: '+x.title);if(x.completedDate===date)entries.push('Contagem concluída: '+x.title);});
- return entries;
-}
-function showCalendarDetails(date){
- const entries=calendarEntries(date);
- $('calendarDetails').innerHTML=`<strong>${dateLabel(date)}</strong><br>${entries.length?entries.map(x=>'• '+escapeHTML(x)).join('<br>'):'Nenhum registro nesta data.'}`;
-}
-$('prevMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()-1);renderCalendar();};
-$('nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);renderCalendar();};
-$('calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(b){selectedCalendarDate=b.dataset.calendarDate;renderCalendar();}});
 
-load();render();
-</script>
 
+
+<script src="./app.js?v=2.5" defer></script>
 <script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Não foi possível ativar o modo offline:', err));
+    navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).catch(err => console.warn('Não foi possível ativar o modo offline:', err));
   });
 }
 </script>
-
 </body></html>

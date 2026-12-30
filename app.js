@@ -72,3 +72,42 @@ $('nextMonth').onclick=()=>{calendarMonth.setMonth(calendarMonth.getMonth()+1);r
 $('calendarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-calendar-date]');if(b){selectedCalendarDate=b.dataset.calendarDate;renderCalendar();}});
 
 load();render();
+
+// --- Instalação no Android (PWA) ---
+let deferredInstallPrompt = null;
+let installedThisSession = false;
+const installBtn = document.getElementById('installBtn');
+const installHelp = document.getElementById('installHelp');
+const standaloneQuery = window.matchMedia('(display-mode: standalone)');
+function updateInstallUI() {
+  const installed = installedThisSession || standaloneQuery.matches || window.navigator.standalone === true;
+  installBtn.hidden = installed;
+  installHelp.hidden = installed;
+}
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  installedThisSession = true;
+  updateInstallUI();
+});
+if (standaloneQuery.addEventListener) standaloneQuery.addEventListener('change', updateInstallUI);
+installBtn.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    installHelp.open = true;
+    installHelp.scrollIntoView({block: 'nearest'});
+    return;
+  }
+  const promptEvent = deferredInstallPrompt;
+  deferredInstallPrompt = null;
+  try {
+    await promptEvent.prompt();
+    await promptEvent.userChoice;
+  } catch (err) {
+    console.warn('Não foi possível abrir a instalação:', err);
+    installHelp.open = true;
+  }
+});
+updateInstallUI();
